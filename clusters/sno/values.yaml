@@ -698,7 +698,7 @@ applications:
     annotations:
       argocd.argoproj.io/sync-wave: "10"
     source:
-      path: components/openshift-mcp-server
+      path: components/openshift-mcp-server/0.2.0
       extraSourceFields: |
         helm:
           releaseName: openshift-mcp-server
