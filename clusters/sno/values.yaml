@@ -710,43 +710,6 @@ applications:
     syncOptions:
       - CreateNamespace=true
 
-  # --- agentgateway CRDs (sync-wave 9) ---
-  # Chart pulled from the OCI registry (see repo-agentgateway-oci in
-  # components/acm-policies-argocd-agent). Kept as a separate app so the CRDs
-  # exist before the controller and are not pruned with it.
-  agentgateway-crds:
-    annotations:
-      argocd.argoproj.io/sync-wave: "9"
-    sources:
-      - repoURL: cr.agentgateway.dev/charts
-        chart: agentgateway-crds
-        targetRevision: 1.8.1
-    destination:
-      namespace: agentgateway-system
-    syncOptions:
-      - CreateNamespace=true
-
-  # --- agentgateway (sync-wave 10) ---
-  # Multi-source: chart from the OCI registry, values from this repo.
-  # The second source is `ref: values`, which exposes this repo as $values;
-  # its repoURL/targetRevision default to this repo at HEAD.
-  agentgateway:
-    annotations:
-      argocd.argoproj.io/sync-wave: "10"
-    sources:
-      - repoURL: cr.agentgateway.dev/charts
-        chart: agentgateway
-        targetRevision: 1.8.1
-        helm:
-          releaseName: agentgateway
-          valueFiles:
-            - $values/components/agentgateway/sno-values.yaml
-      - ref: values
-    destination:
-      namespace: agentgateway-system
-    syncOptions:
-      - CreateNamespace=true
-
   # --- Grafana Operator (sync-wave 5) ---
   # Backs the telemetry storage sizing lab below.
   grafana-operator:
