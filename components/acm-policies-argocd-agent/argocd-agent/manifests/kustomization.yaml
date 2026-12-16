@@ -8,3 +8,4 @@ resources:
   - argocd-agent-ca.yaml
   - argocd-agent-client-tls.yaml
   - repo-ocp-homelab.yaml
+  - repo-agentgateway-oci.yaml
