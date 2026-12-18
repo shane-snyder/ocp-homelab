@@ -710,6 +710,35 @@ applications:
     syncOptions:
       - CreateNamespace=true
 
+  agentgateway-crds:
+    annotations:
+      argocd.argoproj.io/sync-wave: "9"
+    sources:
+      - repoURL: cr.agentgateway.dev/charts
+        chart: agentgateway-crds
+        targetRevision: 1.8.1
+    destination:
+      namespace: agentgateway-system
+    syncOptions:
+      - CreateNamespace=true
+
+  agentgateway:
+    annotations:
+      argocd.argoproj.io/sync-wave: "10"
+    sources:
+      - repoURL: cr.agentgateway.dev/charts
+        chart: agentgateway
+        targetRevision: 1.8.1
+        helm:
+          releaseName: agentgateway
+          valueFiles:
+            - $values/components/agentgateway/sno-values.yaml
+      - ref: values
+    destination:
+      namespace: agentgateway-system
+    syncOptions:
+      - CreateNamespace=true
+
   # --- Grafana Operator (sync-wave 5) ---
   # Backs the telemetry storage sizing lab below.
   grafana-operator:

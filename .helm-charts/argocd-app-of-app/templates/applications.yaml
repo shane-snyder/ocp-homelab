@@ -64,6 +64,15 @@ spec:
     {{- end }}
     {{- end}}
 {{- end }}
+{{- if $val.sources }}
+  sources:
+{{- range $i, $src := $val.sources }}
+{{- $s := deepCopy $src }}
+{{- $_ := set $s "repoURL" ($s.repoURL | default $.Values.default.app.source.repoURL | required (printf "No sources[%d].repoURL specified for %s" $i $key)) }}
+{{- $_ := set $s "targetRevision" ($s.targetRevision | default $.Values.default.app.source.targetRevision | required (printf "No sources[%d].targetRevision specified for %s" $i $key)) }}
+{{- toYaml (list $s) | nindent 4 }}
+{{- end }}
+{{- else }}
   source:
     path: {{ tpl $val.source.path $ }}
     repoURL: {{ $val.source.repoURL | default $.Values.default.app.source.repoURL | required (printf "No source.repoURL specified for %s" $key ) }}
@@ -72,6 +81,7 @@ spec:
 {{ tpl $val.source.extraSourceFields $ | indent 4 }}
 {{- else if $.Values.default.app.source.extraSourceFields }}
 {{ tpl $.Values.default.app.source.extraSourceFields $ | indent 4 }}
+{{- end }}
 {{- end }}
 {{- if $val.extraFields }}
 {{ tpl $val.extraFields $ | indent 2 }}

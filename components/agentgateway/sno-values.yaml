@@ -1,0 +1,8 @@
+controller:
+  replicaCount: 1
+  logLevel: info
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
