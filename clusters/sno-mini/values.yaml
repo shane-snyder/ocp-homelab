@@ -410,7 +410,7 @@ applications:
     annotations:
       argocd.argoproj.io/sync-wave: "5"
     source:
-      path: components/hashicorp-vault
+      path: components/hashicorp-vault/0.35.0
       extraSourceFields: |
         helm:
           releaseName: hashicorp-vault-operator
