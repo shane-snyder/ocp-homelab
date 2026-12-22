@@ -1,0 +1,17 @@
+# As of operator 1.106 each Tailscale proxy (Connector, exposed Service, ...)
+# runs under its own generated ServiceAccount instead of the shared "proxies"
+# one. The names are not known ahead of time, so grant the privileged SCC to
+# every ServiceAccount in this namespace, and only in this namespace.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tailscale-proxies-privileged-scc
+  namespace: tailscale
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:openshift:scc:privileged
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: system:serviceaccounts:tailscale

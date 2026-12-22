@@ -3,5 +3,6 @@ kind: Kustomization
 
 resources:
   - operator-sa-crb.yaml
+  - proxies-privileged-scc.yaml
   - proxyclass.yaml
   - connector.yaml
